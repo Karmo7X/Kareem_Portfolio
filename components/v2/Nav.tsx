@@ -5,19 +5,14 @@ import { useEffect, useState } from 'react';
 import { ME, NAV } from '@/lib/v2/data';
 import { LogoMark } from './Logo';
 
-/** Floating glass pill nav. Hides while scrolling down, returns on scroll up; tracks the active section. */
+/** Floating glass pill nav, always visible (fixed); turns to glass once the page scrolls; tracks the active section. */
 export function Nav() {
   const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
   const [open, setOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, 'change', (v) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(v > prev && v > 400 && !open);
-    setScrolled(v > 30);
-  });
+  useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 30));
 
   useEffect(() => {
     const els = NAV.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
@@ -32,7 +27,7 @@ export function Nav() {
   return (
     <motion.header
       initial={{ y: -100, opacity: 0 }}
-      animate={{ y: hidden ? -120 : 0, opacity: 1 }}
+      animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-x-0 top-4 z-50 px-4"
     >
