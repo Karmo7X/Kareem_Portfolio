@@ -10,14 +10,14 @@ export const metadata: Metadata = {
   description: en.meta.description,
   keywords: en.meta.keywords,
   authors: [{ name: 'Kareem Azam', url: 'https://github.com/Karmo7X' }],
-  alternates: { canonical: '/', languages: { en: '/', ar: '/ar', 'x-default': '/' } },
+  alternates: { canonical: '/v1', languages: { en: '/v1', ar: '/ar' } },
   openGraph: { title: en.meta.title, description: en.meta.description, type: 'profile', locale: 'en_US', alternateLocale: ['ar_AR'] },
   twitter: { card: 'summary', title: en.meta.title, description: en.meta.description },
 };
 
 export const viewport: Viewport = { themeColor: '#fbfbfa' };
 
-/** Root layout for the English site (/). */
+/** Root layout for the original (v1) English design, now served at /v1. */
 export default function EnglishLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     // The intro script may add data-intro before hydration.
