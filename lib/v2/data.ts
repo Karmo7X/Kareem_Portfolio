@@ -67,7 +67,7 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    name: 'Marketplace Storefront',
+    name: 'ChinaParts Storefront',
     kind: 'Multi-vendor auto-parts marketplace',
     year: '2025',
     scope: '28 routes · 99 endpoints',
@@ -83,7 +83,7 @@ export const PROJECTS: Project[] = [
     accent: '#00f0ff',
   },
   {
-    name: 'Seller Dashboard',
+    name: 'ChinaParts Seller Dashboard',
     kind: 'Marketplace seller portal',
     year: '2025',
     scope: '79 route handlers',
@@ -176,7 +176,7 @@ export const EXPERIENCE = [
     meta: 'Product startup · Saudi Arabia (Remote)',
     period: '2025 — Present',
     points: [
-      'Sole frontend developer on 3 production products — a multi-vendor auto-parts storefront, its seller dashboard, and Petrobe, a multi-tenant fuel-station SaaS — built from scratch on Next.js 16, React 19 and TypeScript.',
+      'Sole frontend developer on 3 production products — ChinaParts, a multi-vendor auto-parts marketplace (storefront and seller dashboard), and Petrobe, a multi-tenant fuel-station SaaS — built from scratch on Next.js 16, React 19 and TypeScript.',
       'Designed a Backend-for-Frontend layer (99, 79 and 91 Next.js Route Handlers) proxying Laravel APIs with httpOnly-cookie sessions, so no auth token is ever exposed to client-side JavaScript.',
       'Standardized the data layer on RTK Query (50+ API slices, normalized caching, tag-based invalidation) and Atomic Design, cutting new-feature turnaround across all three products.',
       'Built the bilingual marketing site and developer portal for Ciro Pay.',
