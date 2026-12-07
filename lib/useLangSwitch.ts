@@ -20,8 +20,6 @@ type Handlers = {
   reveal: () => Promise<unknown>;
   /** Put the cover back to its resting state (after a back/forward-cache restore). */
   reset: () => void;
-  /** Called on click, before `cover`, so the design can show which language is next. */
-  onLeave?: () => void;
 };
 
 /** Wires links marked `data-lang-switch` to the design's cover and reveal animations. */
@@ -62,7 +60,6 @@ export function useLangSwitch(handlers: Handlers) {
       } catch {
         // Storage blocked: the next page simply loads without its cover.
       }
-      ref.current.onLeave?.();
       html.setAttribute('data-switch', 'out');
       Promise.race([ref.current.cover(point), sleep(1200)])
         .catch(() => {})

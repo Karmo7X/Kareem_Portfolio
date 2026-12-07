@@ -1,24 +1,21 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useLangSwitch } from '@/lib/useLangSwitch';
 import { LogoMark } from './Logo';
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 /**
- * v2 language-switch loader: a navy glass portal opens from the switch you clicked, with the
+ * v2 language-switch loader: a navy glass portal opens from the switch you clicked, with only the
  * glowing monogram and a cyan progress beam; on arrival it collapses back to the centre.
  */
 export function LangSwitchCover() {
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  // v2 is the English site, so the cover names English on arrival and Arabic when leaving.
-  const [leaving, setLeaving] = useState(false);
   const anims = useRef<Animation[]>([]);
 
   useLangSwitch({
-    onLeave: () => setLeaving(true),
     cover: ({ x, y }) => {
       const panel = panelRef.current!;
       const content = contentRef.current!;
@@ -59,7 +56,6 @@ export function LangSwitchCover() {
     reset: () => {
       anims.current.forEach((a) => a.cancel());
       anims.current = [];
-      setLeaving(false);
     },
   });
 
@@ -70,31 +66,13 @@ export function LangSwitchCover() {
         <div className="absolute inset-0 bg-[radial-gradient(40%_40%_at_70%_70%,rgb(139_92_246/0.14),transparent_70%)]" />
         <div className="grid-fade absolute inset-0 opacity-50" />
 
-        <div ref={contentRef} className="relative flex h-full flex-col items-center justify-center gap-6 px-6 text-center">
-          <div className="glass-strong glow-border grid h-24 w-24 place-items-center rounded-3xl">
-            <LogoMark className="w-14 drop-shadow-[0_0_14px_rgb(0_240_255/0.6)]" />
+        <div ref={contentRef} className="relative flex h-full flex-col items-center justify-center gap-8 px-6">
+          <div className="glass-strong glow-border grid h-32 w-32 animate-float place-items-center rounded-[2rem] md:h-36 md:w-36">
+            <LogoMark className="w-20 drop-shadow-[0_0_18px_rgb(0_240_255/0.65)] md:w-24" />
           </div>
-
-          <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-slate">
-            <span className={leaving ? 'text-snow' : 'text-cyan'}>EN</span>
-            <span className="text-cyan">⇄</span>
-            <span lang="ar" className={leaving ? 'text-cyan' : 'text-snow'}>
-              ع
-            </span>
-          </div>
-
-          <p
-            lang={leaving ? 'ar' : 'en'}
-            dir={leaving ? 'rtl' : 'ltr'}
-            className="text-gradient font-display text-[clamp(2.5rem,7vw,4.5rem)] font-bold leading-none tracking-[-0.03em]"
-          >
-            {leaving ? 'العربية' : 'English'}
-          </p>
-
-          <div className="h-px w-56 overflow-hidden rounded-full bg-white/10">
+          <div className="h-px w-40 overflow-hidden rounded-full bg-white/10">
             <div className="v2-lang-beam h-full w-1/3 rounded-full bg-gradient-to-r from-transparent via-cyan to-transparent shadow-[0_0_12px_rgb(0_240_255/0.8)]" />
           </div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-slate">{'// '}switching language</span>
         </div>
       </div>
     </div>

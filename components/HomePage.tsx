@@ -59,7 +59,7 @@ export function HomePage({ t }: { t: Dictionary }) {
       </main>
       <Footer locale={locale} t={t.footer} />
       <SocialRail t={t.social} label={t.a11y.profiles} />
-      <LangSwitchCover locale={locale} switcher={t.switcher} loading={t.intro.loading} />
+      <LangSwitchCover />
     </SiteProvider>
   );
 }

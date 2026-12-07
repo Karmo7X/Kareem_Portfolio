@@ -75,9 +75,14 @@ export function Nav() {
             hrefLang="ar"
             lang="ar"
             title="اقرأ الموقع بالعربية"
-            className="grid h-10 min-w-10 place-items-center rounded-xl border border-white/10 px-3 text-sm text-mist transition hover:border-cyan/50 hover:text-cyan"
+            aria-label="اقرأ الموقع بالعربية"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-mist transition hover:border-cyan/50 hover:text-cyan"
           >
-            ع
+            {/* Language (globe) icon */}
+            <svg viewBox="0 0 24 24" aria-hidden className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
+            </svg>
           </a>
           <a
             href={ME.cv}
