@@ -20,6 +20,7 @@ function LanguageSwitch({ t, className }: { t: Dictionary['switcher']; className
   return (
     <a
       href={t.href}
+      data-lang-switch
       hrefLang={t.hrefLang}
       lang={t.hrefLang}
       title={t.title}
@@ -170,6 +171,7 @@ export function Header({ locale, t }: HeaderProps) {
             </a>
             <a
               href={t.switcher.href}
+              data-lang-switch
               hrefLang={t.switcher.hrefLang}
               lang={t.switcher.hrefLang}
               className="flex items-center justify-between border border-line px-space-lg py-space-md font-mono text-label-md text-ink"

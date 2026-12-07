@@ -4,6 +4,7 @@ import { Contact, Footer } from './Contact';
 import { Experience } from './Experience';
 import { Aurora, CursorGlow, ScrollProgress, SmoothScroll } from './fx';
 import { Hero } from './Hero';
+import { LangSwitchCover } from './LangSwitchCover';
 import { Nav } from './Nav';
 import { SideProjects, Skills } from './Skills';
 import { Work } from './Work';
@@ -47,6 +48,7 @@ export function V2Home() {
         <Contact />
       </main>
       <Footer />
+      <LangSwitchCover />
     </>
   );
 }

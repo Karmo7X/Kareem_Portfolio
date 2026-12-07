@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { INTRO_SCRIPT } from '@/components/site/introScript';
 import { ar } from '@/lib/i18n/ar';
+import { LANG_SWITCH_SCRIPT } from '@/lib/langSwitchScript';
 import { arabicFontVars } from '../fonts-arabic';
 import { latinFontVars } from '../fonts';
 import '../globals.css';
@@ -25,6 +26,7 @@ export default function ArabicLayout({ children }: Readonly<{ children: ReactNod
     <html lang="ar" dir="rtl" className={`${latinFontVars} ${arabicFontVars}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LANG_SWITCH_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>

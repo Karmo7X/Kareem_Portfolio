@@ -10,6 +10,7 @@ import { Work } from '@/components/sections/Work';
 import { Footer } from '@/components/site/Footer';
 import { Header } from '@/components/site/Header';
 import { IntroLoader } from '@/components/site/IntroLoader';
+import { LangSwitchCover } from '@/components/site/LangSwitchCover';
 import { SiteProvider } from '@/components/site/SiteProvider';
 import { SocialRail } from '@/components/site/SocialRail';
 import { PROFILE } from '@/lib/content';
@@ -58,6 +59,7 @@ export function HomePage({ t }: { t: Dictionary }) {
       </main>
       <Footer locale={locale} t={t.footer} />
       <SocialRail t={t.social} label={t.a11y.profiles} />
+      <LangSwitchCover locale={locale} switcher={t.switcher} loading={t.intro.loading} />
     </SiteProvider>
   );
 }

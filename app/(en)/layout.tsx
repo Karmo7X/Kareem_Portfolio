@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { INTRO_SCRIPT } from '@/components/site/introScript';
 import { en } from '@/lib/i18n/en';
+import { LANG_SWITCH_SCRIPT } from '@/lib/langSwitchScript';
 import { latinFontVars } from '../fonts';
 import '../globals.css';
 
@@ -24,6 +25,7 @@ export default function EnglishLayout({ children }: Readonly<{ children: ReactNo
     <html lang="en" dir="ltr" className={latinFontVars} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LANG_SWITCH_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>

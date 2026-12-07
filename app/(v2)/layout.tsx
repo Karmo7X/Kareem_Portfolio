@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { LANG_SWITCH_SCRIPT } from '@/lib/langSwitchScript';
 import { ME } from '@/lib/v2/data';
 import { v2FontVars } from '../fonts-v2';
 import './v2.css';
@@ -23,7 +24,11 @@ export const viewport: Viewport = { themeColor: '#030b17', colorScheme: 'dark' }
 /** Root layout for the v2 design (/): dark, glass, 3D. The original design lives at /v1 and /ar. */
 export default function V2Layout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" dir="ltr" className={`v2 ${v2FontVars}`}>
+    // The language-switch script may add data-switch before hydration.
+    <html lang="en" dir="ltr" className={`v2 ${v2FontVars}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_SWITCH_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

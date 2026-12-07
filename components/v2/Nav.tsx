@@ -70,6 +70,16 @@ export function Nav() {
 
         <div className="flex items-center gap-2">
           <a
+            href="/ar"
+            data-lang-switch
+            hrefLang="ar"
+            lang="ar"
+            title="اقرأ الموقع بالعربية"
+            className="grid h-10 min-w-10 place-items-center rounded-xl border border-white/10 px-3 text-sm text-mist transition hover:border-cyan/50 hover:text-cyan"
+          >
+            ع
+          </a>
+          <a
             href={ME.cv}
             download
             className="hidden rounded-xl border border-white/10 px-4 py-2 font-mono text-xs text-mist transition hover:border-cyan/50 hover:text-cyan sm:block"

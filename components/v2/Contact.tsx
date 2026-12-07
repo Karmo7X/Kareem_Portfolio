@@ -102,9 +102,9 @@ export function Footer() {
           <Link href="/v1" className="hover:text-cyan">
             v1 design
           </Link>
-          <Link href="/ar" hrefLang="ar" lang="ar" className="hover:text-cyan">
+          <a href="/ar" data-lang-switch hrefLang="ar" lang="ar" className="hover:text-cyan">
             العربية
-          </Link>
+          </a>
           <a href="#top" className="hover:text-cyan">
             Back to top ↑
           </a>
