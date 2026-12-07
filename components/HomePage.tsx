@@ -43,12 +43,14 @@ export function HomePage({ t }: { t: Dictionary }) {
       <Header locale={locale} t={{ nav: t.nav, header: t.header, a11y: t.a11y, switcher: t.switcher }} />
       <main id="main" tabIndex={-1} className="pt-20 outline-none">
         <Hero locale={locale} t={t.hero} focusLabel={t.a11y.focusAreas} />
+        {/* Arabic leads with the working principle; English keeps it near the end. */}
+        {locale === 'ar' && <Manifesto t={t.manifesto} />}
         <KineticBand rtl={locale === 'ar'} />
         <Work locale={locale} t={t.work} projects={t.projects} />
         <Experience t={t.experience} />
         <Lab locale={locale} t={t.lab} />
         <Stack t={t.stack} />
-        <Manifesto t={t.manifesto} />
+        {locale !== 'ar' && <Manifesto t={t.manifesto} />}
         <Contact locale={locale} t={t.contact} />
       </main>
       <Footer locale={locale} t={t.footer} />
