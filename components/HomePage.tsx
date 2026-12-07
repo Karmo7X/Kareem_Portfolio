@@ -4,6 +4,7 @@ import { Experience } from '@/components/sections/Experience';
 import { Hero } from '@/components/sections/Hero';
 import { Lab } from '@/components/sections/Lab';
 import { Manifesto } from '@/components/sections/Manifesto';
+import { SideProjects } from '@/components/sections/SideProjects';
 import { Stack } from '@/components/sections/Stack';
 import { Work } from '@/components/sections/Work';
 import { Footer } from '@/components/site/Footer';
@@ -13,6 +14,7 @@ import { SiteProvider } from '@/components/site/SiteProvider';
 import { SocialRail } from '@/components/site/SocialRail';
 import { PROFILE } from '@/lib/content';
 import type { Dictionary } from '@/lib/i18n';
+import { arSideProjects } from '@/lib/i18n/ar-side';
 
 /** The whole one-page portfolio, rendered in the dictionary's language. */
 export function HomePage({ t }: { t: Dictionary }) {
@@ -47,6 +49,7 @@ export function HomePage({ t }: { t: Dictionary }) {
         {locale === 'ar' && <Manifesto t={t.manifesto} />}
         <KineticBand rtl={locale === 'ar'} />
         <Work locale={locale} t={t.work} projects={t.projects} />
+        {locale === 'ar' && <SideProjects locale={locale} t={arSideProjects} />}
         <Experience t={t.experience} />
         <Lab locale={locale} t={t.lab} />
         <Stack t={t.stack} />

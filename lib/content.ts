@@ -52,9 +52,6 @@ export const PROJECT_META: { motif: Motif; stack: string[]; image?: StaticImageD
     image: centrixThumb,
   },
   { motif: 'devportal', stack: ['Next.js', 'React', 'TypeScript', 'Redux Toolkit', 'Tailwind CSS'], image: auqThumb },
-  // Side projects listed on the Arabic page only (no screenshots yet, so they draw their motif cover).
-  { motif: 'rtl', stack: ['Next.js', 'Supabase', 'AI'] },
-  { motif: 'storefront', stack: ['Next.js', 'RTL', 'WhatsApp'] },
 ];
 
 /**
